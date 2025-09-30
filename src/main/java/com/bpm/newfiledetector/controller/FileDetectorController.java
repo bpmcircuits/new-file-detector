@@ -23,7 +23,7 @@ public class FileDetectorController {
     }
 
     @GetMapping("/detector/content")
-    public ResponseEntity<FileContentDTO> getFileContent(@RequestParam(required = false) String fileName)
+    public ResponseEntity<FileContentDTO> getFileContent(@RequestParam() String fileName)
             throws IllegalArgumentException, IllegalStateException {
         try {
             return ResponseEntity.ok(fileDetectorFlowService.readFileContent(fileName));
